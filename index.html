@@ -889,7 +889,7 @@ reminderMinutes: 15=15min antes, 60=1h antes, 1440=1 dia antes. 0 se não pedir 
     let res=await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',
       headers:{'Content-Type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,system:sys,messages:[{role:'user',content:text}]})
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1000,system:sys,messages:[{role:'user',content:text}]})
     });
     let data=await res.json();
     hideTyping();
