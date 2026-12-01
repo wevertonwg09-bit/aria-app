@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aria — Assistente Pessoal</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -90,6 +90,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
 .day-lbl.t{color:var(--accent)}
 .no-ev{font-size:12px;color:var(--muted);font-family:var(--mono);padding:10px 0;text-align:center}
 .gcal-tag{font-size:10px;font-family:var(--mono)}
+.ev-del{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:2px 8px;cursor:pointer;font-size:12px;align-self:flex-start}
+.ev-del:hover{color:#ff6584;border-color:#ff6584}
 .gcal-tag.r{color:var(--green)}.gcal-tag.l{color:var(--muted)}
 
 /* FINANCEIRO */
@@ -204,10 +206,197 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
 .setup-btn:hover{background:#5a52e0}
 .setup-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
 .setup-note a{color:var(--accent);text-decoration:none}
+
+/* ============ TEMA v5 — azul-bandeira e creme, traço à mão ============ */
+:root{
+  --bg:#FBF5E1;--surface:#FFFDF4;--surface2:#F4EDD2;--border:#E6DCB8;
+  --accent:#1553A8;--accent2:#2F6FD1;--sky:#A9C9F2;--ink:#0F2D63;
+  --green:#1E8E5A;--red:#D6443F;--amber:#B7791F;--teal:#1E8E8E;
+  --text:#0F2D63;--muted:#5B6C92;
+  --mono:'DM Sans',sans-serif;--sans:'DM Sans',sans-serif;--brush:'Gochi Hand','DM Sans',cursive;
+}
+body{background:var(--bg);color:var(--text);font-size:15px;font-variant-numeric:tabular-nums}
+.app{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 60%,#E3EEFB 100%)}
+.header{background:transparent;border-bottom:none;padding:0 22px}
+.logo{font-family:var(--brush);font-size:31px;font-weight:400;letter-spacing:0;color:var(--accent);gap:6px}
+.logo-dot{display:none}
+.logo svg{width:34px;height:30px}
+.chip{font-family:var(--sans);font-size:12px;font-weight:700;background:var(--surface);border:2px solid var(--accent);color:var(--accent);padding:3px 11px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.ai{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.clock{font-family:var(--sans);font-weight:700;color:var(--muted)}
+.notif-btn{background:var(--surface);border:2px solid var(--accent);color:var(--accent);border-radius:12px}
+.notif-badge{background:var(--red)}
+.sidebar{background:transparent;border-right:none;padding:14px 0}
+.nav-icon-btn{width:46px;height:46px;border-radius:16px;color:var(--accent)}
+.nav-icon-btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.nav-icon-btn.active{background:var(--accent);color:#fff}
+.nav-icon-btn .tooltip{background:var(--ink);color:#fff;border:none;font-weight:700}
+.nav-sep{background:none;border-top:2px dashed var(--sky);height:0;width:26px}
+
+.dash-greeting{font-family:var(--brush);font-size:42px;font-weight:400;letter-spacing:0;color:var(--accent);line-height:1.1}
+.kpi,.card,.day-card,.chart-card,.tx-table{background:var(--surface);border:2px solid var(--border);border-radius:20px;box-shadow:none}
+.kpi:hover{border-color:var(--accent2)}
+.kpi-label,.day-lbl,.fg label{font-family:var(--sans);font-size:12.5px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--muted)}
+.kpi-val{font-size:24px;font-weight:700;letter-spacing:-.3px}
+.kpi-note{font-family:var(--sans);font-weight:600}
+.kpi:first-child{background:var(--accent);border-color:var(--accent)}
+.kpi:first-child .kpi-label,.kpi:first-child .kpi-note{color:#CFE0FA}
+.kpi:first-child .kpi-val{color:#fff!important}
+.card-title,.chart-ttl{font-size:15px;font-weight:700;color:var(--ink)}
+.card-link{font-family:var(--sans);font-weight:700;color:var(--accent2);opacity:1}
+.ev-time{font-family:var(--sans);font-weight:700;color:var(--accent)}
+.ev-name,.tx-mini-name,.tx-n{font-weight:700}
+.ev-item,.tx-mini{border-bottom:2px dashed var(--border)}
+.tx-mini-val,.tx-v{font-family:var(--sans);font-weight:700}
+.tx-c,.gcal-tag,.no-ev,.bar-lbl,.dleg-pct{font-family:var(--sans);font-weight:600}
+.day-card.today{border-color:var(--accent);background:#fff}
+.day-lbl.t{color:var(--accent)}
+.alert-item,.ins{border-radius:14px;font-weight:600}
+.a-warn,.ins.w{background:#FFF1D6;border:2px solid #F0CD8A}
+.a-good,.ins.g{background:#DFF3E8;border:2px solid #A9DBBF}
+.a-info,.ins.i{background:#E3EEFB;border:2px solid var(--sky)}
+.tx-hdr{font-family:var(--sans);font-weight:700;font-size:12.5px;text-transform:none;letter-spacing:0;border-bottom:2px dashed var(--border);color:var(--muted)}
+.tx-row{border-bottom:2px dashed var(--border)}
+.tx-row:hover{background:var(--surface2)}
+.add-btn{background:var(--accent);border-radius:14px;font-weight:700;padding:9px 16px}
+.add-btn:hover{background:var(--ink)}
+.mn-btn{background:var(--surface);border:2px solid var(--accent);color:var(--accent);border-radius:10px;font-weight:700}
+.mn-lbl{font-family:var(--brush);font-size:20px;color:var(--accent);min-width:150px}
+.fin-topbar>div:first-child,.agenda-topbar>div>div:first-child{font-family:var(--brush);font-size:28px!important;font-weight:400!important;color:var(--accent);line-height:1}
+.ev-del{border:2px solid var(--border);border-radius:10px}
+.ev-del:hover{color:var(--red);border-color:var(--red)}
+.bar{border-radius:6px 6px 0 0}
+/* chat */
+.chat-btm{background:transparent;border-top:2px dashed var(--sky)}
+.msg.ai .msg-av{background:var(--accent);color:#fff;border-radius:12px}
+.msg.user .msg-av{background:var(--surface2);color:var(--accent);border:2px solid var(--border);border-radius:12px}
+.msg.ai .bubble{background:var(--surface);border:2px solid var(--border);border-radius:18px;border-bottom-left-radius:5px}
+.msg.user .bubble{background:var(--accent);color:#fff;border:2px solid var(--accent);border-radius:18px;border-bottom-right-radius:5px}
+.bubble strong{color:var(--accent2);font-weight:700}
+.msg.user .bubble strong{color:#fff}
+.ev-card{background:var(--bg);border:2px dashed var(--sky);border-radius:14px}
+.ev-card-row{color:var(--muted);font-weight:600}
+.ev-card-row span{color:var(--ink)}
+.ecb{border-radius:10px;font-weight:700;font-family:var(--sans)}
+.ecb.ok{background:var(--accent)}.ecb.ok:hover{background:var(--ink)}
+.ecb.cancel{background:var(--surface);border:2px solid var(--border)}
+.qbtn{border:2px solid var(--sky);background:var(--surface);color:var(--accent);font-weight:700;border-radius:18px}
+.qbtn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-in{background:var(--surface);border:2px solid var(--border);border-radius:16px;color:var(--ink);font-weight:600}
+.chat-in:focus{border-color:var(--accent)}
+.sbtn{background:var(--accent);border-radius:14px;width:44px;height:44px}
+.sbtn:hover{background:var(--ink)}
+/* modal e setup */
+.modal-ov{background:rgba(15,45,99,.45)}
+.modal,.setup-box{background:var(--surface);border:2px solid var(--border);border-radius:24px}
+.modal h3,.setup-box h2{font-family:var(--brush);font-weight:400;font-size:28px;color:var(--accent)}
+.fg input,.fg select,.setup-input{background:#fff;border:2px solid var(--border);border-radius:12px;color:var(--ink);font-family:var(--sans);font-weight:600}
+.fg input:focus,.fg select:focus,.setup-input:focus{border-color:var(--accent)}
+.fg select option{background:#fff}
+.mb-c{border:2px solid var(--border);border-radius:12px;color:var(--muted);font-weight:700}
+.mb-s,.setup-btn{background:var(--accent);border-radius:12px;font-weight:700}
+.setup-btn:hover{background:var(--ink)}
+.setup-note a{color:var(--accent2)}
+.chip{white-space:nowrap}
+.fin-kpis .kpi:first-child{background:var(--surface);border-color:var(--border)}
+.fin-kpis .kpi:first-child .kpi-label,.fin-kpis .kpi:first-child .kpi-note{color:var(--muted)}
+.fin-kpis .kpi:first-child .kpi-val{color:var(--green)!important}
+.fin-kpis .kpi:nth-child(3){background:var(--accent);border-color:var(--accent)}
+.fin-kpis .kpi:nth-child(3) .kpi-label,.fin-kpis .kpi:nth-child(3) .kpi-note{color:#CFE0FA}
+.fin-kpis .kpi:nth-child(3) .kpi-val{color:#fff!important}
+/* hero do início */
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.hero p{font-size:15px;color:var(--muted);margin-top:4px;font-weight:600}
+.hero svg{width:150px;height:auto;color:var(--accent)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);background:var(--accent);border-radius:24px;padding:16px 6px}
+.quick button{background:none;border:none;color:#fff;font-family:var(--sans);font-weight:700;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:6px 4px;border-left:2px dashed rgba(255,255,255,.5)}
+.quick button:first-child{border-left:none}
+.quick svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.quick button:hover svg{transform:rotate(-6deg) scale(1.06)}
+.quick svg{transition:transform .2s}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* celular: menu flutuante azul embaixo */
+@media (max-width:760px){
+  body{overflow:auto}
+  .app{display:block;height:100vh;height:100dvh;position:relative}
+  .header{height:56px;padding:0 14px;position:sticky;top:0;z-index:20;background:var(--bg)}
+  .header-chips .chip:not(#gcal-chip){display:none}
+  .header-chips{margin-left:0}
+  .header-right{gap:6px}
+  .logo{font-size:26px}
+  #gcal-chip{font-size:11px;padding:3px 7px}
+  .header{padding:0 10px;gap:6px}
+  .logo{font-size:24px}.logo svg{width:28px}
+  .header-right .chip,.notif-btn{padding:2px 6px;min-width:0}
+  .notif-btn{width:28px;height:28px}
+  .clock{display:none}
+  .header-right .chip{padding:3px 8px}
+  .main{height:calc(100dvh - 56px)}
+  .dash-scroll,.agenda-wrap,.fin-wrap{padding:14px 14px 104px}
+  .chat-msgs{padding:14px 14px 8px}
+  .chat-btm{padding:10px 14px 96px}
+  .sidebar{position:fixed;left:14px;right:14px;bottom:14px;height:64px;z-index:60;flex-direction:row;justify-content:space-around;align-items:center;background:var(--accent);border-radius:32px;padding:0 10px;box-shadow:0 6px 18px rgba(21,83,168,.35)}
+  .nav-icon-btn{color:#CFE0FA;width:48px;height:48px}
+  .nav-icon-btn.active{background:#fff;color:var(--accent)}
+  .nav-icon-btn .tooltip,.nav-sep{display:none}
+  .sidebar-bottom{margin:0}
+  .hero svg{width:96px}
+  .dash-greeting{font-size:36px}
+  .quick button{font-size:12px}
+  .quick svg{width:30px;height:30px}
+  .dash-grid,.fin-kpis{grid-template-columns:1fr 1fr}
+  .dash-cols,.fin-charts,.agenda-days{grid-template-columns:1fr}
+  .tx-hdr{display:none}
+  .tx-row{grid-template-columns:1fr auto;row-gap:2px}
+  .tx-row>div:nth-child(2){display:none}
+  .bubble{max-width:90%}
+  .fin-topbar{flex-wrap:wrap}
+  .fin-topbar>div:first-child{font-size:26px!important}
+  .add-btn{white-space:nowrap}
+  .month-nav{width:100%;justify-content:center;margin-left:0}
+  .mn-lbl{min-width:140px;text-align:center}
+  .agenda-topbar{flex-wrap:wrap;gap:8px}
+  .modal{width:calc(100vw - 32px)}
+}
+
+/* ============ TEMA v5.2 — liso, sem bordas ============ */
+:root{--surface:#FFFFFF;--surface2:#F3ECD0}
+.kpi,.card,.day-card,.chart-card,.tx-table,.modal,.setup-box{border:none}
+.day-card.today{background:#E3EEFB}
+.chip,.chip.ai{border:none;background:var(--surface2);color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff}
+.notif-btn,.mn-btn,.ev-del{border:none;background:var(--surface2)}
+.ev-del:hover{background:#F8D9D6}
+.qbtn{border:none;background:#fff}
+.qbtn:hover{background:var(--accent);color:#fff}
+.chat-in,.fg input,.fg select,.setup-input{border:none;background:var(--surface2)}
+.chat-in{background:#fff}
+.chat-in:focus,.fg input:focus,.fg select:focus,.setup-input:focus{box-shadow:0 0 0 3px rgba(47,111,209,.35)}
+.msg.ai .bubble,.msg.user .bubble,.msg.user .msg-av{border:none}
+.msg.user .msg-av{background:var(--surface2)}
+.ev-card{border:none;background:var(--surface2)}
+.ecb.cancel,.mb-c{border:none;background:var(--surface2)}
+.ev-item,.tx-mini,.tx-row,.tx-hdr{border-bottom:none}
+.tx-row{padding:12px 15px}
+.chat-btm{border-top:none}
+.a-warn,.ins.w,.a-good,.ins.g,.a-info,.ins.i{border:none}
+.nav-sep{display:none}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleAuth()"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 32 32"><path d="M4.5 15.5 16 5.5l11.5 10M8 13.5V26h16V13.5M13 26v-8h6v8"/></symbol>
+<symbol id="i-cal" viewBox="0 0 32 32"><rect x="4.5" y="7" width="23" height="20" rx="4"/><path d="M4.5 13.5h23M11 4v6M21 4v6M11 19.5h.01M16 19.5h.01M21 19.5h.01M11 23h.01M16 23h.01" stroke-width="3"/></symbol>
+<symbol id="i-coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 8.5v15M20.5 12.5c-1-2.2-8.5-2.4-8.5 1.4 0 3.8 9 1.8 9 5.8 0 3.6-8 3.6-9.4 1"/></symbol>
+<symbol id="i-chat" viewBox="0 0 32 32"><path d="M7 7.5h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H15l-6.5 5v-5H7a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3z"/><path d="M11 15h.01M16 15h.01M21 15h.01" stroke-width="3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 32 32"><path d="M18 4 8 18h7l-1.5 10L24 13.5h-7z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 10.5v11M10.5 16h11"/></symbol>
+</defs></svg>
 
 <!-- Setup screen (shown if no API key) -->
 <div id="setup-screen" class="setup-screen" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:999">
@@ -227,7 +416,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
 <div class="app">
   <!-- Header -->
   <div class="header">
-    <div class="logo"><div class="logo-dot"></div>Aria</div>
+    <div class="logo"><div class="logo-dot"></div><svg viewBox="0 0 130 104" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 56C15 31 41 14 64 16c27 2 44 20 38 44-5 21-29 31-52 27-14-2-25-14-28-31z" fill="#fff"/><circle cx="51" cy="52" r="3" fill="currentColor"/><circle cx="77" cy="52" r="3" fill="currentColor"/></svg>Aria</div>
     <div class="header-chips">
       <div class="chip ai">🤖 IA Ativa</div>
       <div class="chip" id="gcal-chip" onclick="connectGcal()">📅 Google Agenda</div>
@@ -237,19 +426,22 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
       <div class="notif-btn" id="notif-btn" onclick="openNotifs()" title="Lembretes">
         🔔<span class="notif-badge" id="notif-count" style="display:none">0</span>
       </div>
+      <div class="chip" onclick="exportBackup()" style="cursor:pointer" title="Baixar backup dos meus dados">💾</div>
+      <div class="chip" onclick="document.getElementById('bk-in').click()" style="cursor:pointer" title="Restaurar backup">📂</div>
+      <input type="file" id="bk-in" accept=".json" style="display:none" onchange="importBackup(this)">
       <div class="chip" onclick="changeApiKey()" style="cursor:pointer" title="Trocar chave API">⚙️</div>
     </div>
   </div>
 
   <!-- Sidebar -->
   <div class="sidebar">
-    <div class="nav-icon-btn active" onclick="sw('dash',this)">🏠<span class="tooltip">Início</span></div>
-    <div class="nav-icon-btn" onclick="sw('agenda',this)">📅<span class="tooltip">Agenda</span></div>
-    <div class="nav-icon-btn" onclick="sw('fin',this)">💰<span class="tooltip">Financeiro</span></div>
+    <div class="nav-icon-btn active" onclick="sw('dash',this)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-home"/></svg><span class="tooltip">Início</span></div>
+    <div class="nav-icon-btn" onclick="sw('agenda',this)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cal"/></svg><span class="tooltip">Agenda</span></div>
+    <div class="nav-icon-btn" onclick="sw('fin',this)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-coin"/></svg><span class="tooltip">Financeiro</span></div>
     <div class="nav-sep"></div>
-    <div class="nav-icon-btn" onclick="sw('chat',this)">💬<span class="tooltip">Assistente IA</span></div>
+    <div class="nav-icon-btn" onclick="sw('chat',this)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-chat"/></svg><span class="tooltip">Assistente IA</span></div>
     <div class="sidebar-bottom">
-      <div class="nav-icon-btn" onclick="sw('chat',document.querySelectorAll('.nav-icon-btn')[3]);setTimeout(()=>sq('Me dê um resumo completo do meu dia'),200)">⚡<span class="tooltip">Resumo do dia</span></div>
+      <div class="nav-icon-btn" onclick="sw('chat',document.querySelectorAll('.nav-icon-btn')[3]);setTimeout(()=>sq('Me dê um resumo completo do meu dia'),200)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-bolt"/></svg><span class="tooltip">Resumo do dia</span></div>
     </div>
   </div>
 
@@ -259,9 +451,26 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
     <!-- DASHBOARD -->
     <div class="view active" id="view-dash">
       <div class="dash-scroll">
-        <div>
-          <div class="dash-greeting" id="greeting">Carregando...</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:3px">Aqui está sua visão geral de hoje</div>
+        <div class="hero">
+          <div>
+            <div class="dash-greeting" id="greeting">Carregando...</div>
+            <p>Aqui está sua visão geral de hoje</p>
+          </div>
+          <svg viewBox="0 0 130 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M22 56C15 31 41 14 64 16c27 2 44 20 38 44-5 21-29 31-52 27-14-2-25-14-28-31z" fill="#fff"/>
+<path d="M31 80 22 98l26-10" fill="#fff"/>
+<path d="M64 16c0-8 4-12 11-13" /><path d="M80 5h10M85 0v10" stroke-width="2.4"/>
+<circle cx="51" cy="52" r="3.2" fill="currentColor" stroke="none"/><circle cx="77" cy="52" r="3.2" fill="currentColor" stroke="none"/>
+<path d="M54 66q10 9 20 0"/>
+<ellipse cx="43" cy="63" rx="5" ry="3" fill="#F3B3AD" stroke="none"/><ellipse cx="85" cy="63" rx="5" ry="3" fill="#F3B3AD" stroke="none"/>
+<path d="M112 34l8-5M114 46h10M110 58l8 5" stroke-width="2.4"/>
+</svg>
+        </div>
+        <div class="quick">
+          <button onclick="sw('chat',document.querySelectorAll('.nav-icon-btn')[3]);setTimeout(()=>{let i=document.getElementById('chat-in');i.value='Reunião amanhã às 10h';i.focus();},200)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cal"/></svg>Agendar</button>
+          <button onclick="sw('fin',document.querySelectorAll('.nav-icon-btn')[2]);openTxModal()"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-plus"/></svg>Lançar</button>
+          <button onclick="sw('chat',document.querySelectorAll('.nav-icon-btn')[3]);setTimeout(()=>focusChat(),200)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-chat"/></svg>Conversar</button>
+          <button onclick="sw('chat',document.querySelectorAll('.nav-icon-btn')[3]);setTimeout(()=>sq('Me dê um resumo completo do meu dia'),200)"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-bolt"/></svg>Resumo do dia</button>
         </div>
         <div class="dash-grid">
           <div class="kpi" onclick="sw('fin',document.querySelectorAll('.nav-icon-btn')[2])">
@@ -357,6 +566,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
           </div>
           <div class="ins-list" id="f-ins"></div>
         </div>
+        <div class="card" id="f-pend-card" style="display:none">
+          <div class="card-header"><span class="card-title">⏳ A receber / a pagar</span><span class="card-link" id="f-pend-sum"></span></div>
+          <div id="f-pend"></div>
+        </div>
         <div class="tx-table">
           <div class="tx-hdr"><span>Descrição</span><span>Categoria</span><span>Valor</span><span>Data</span></div>
           <div id="f-rows"></div>
@@ -408,13 +621,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14
     <div class="fg"><label>Descrição</label><input id="m-name" placeholder="Ex: Salário, Aluguel..."></div>
     <div class="fg"><label>Valor (R$)</label><input id="m-val" type="number" step="0.01"></div>
     <div class="fg"><label>Tipo</label><select id="m-type"><option value="in">📈 Receita</option><option value="out">📉 Despesa</option></select></div>
-    <div class="fg"><label>Categoria</label>
-      <select id="m-cat">
-        <option>💼 Trabalho</option><option>🏠 Moradia</option><option>🍔 Alimentação</option>
-        <option>🚗 Transporte</option><option>🏥 Saúde</option><option>🎉 Lazer</option>
-        <option>🎓 Educação</option><option>👗 Vestuário</option><option>📦 Outros</option>
-      </select>
-    </div>
+    <div class="fg"><label>Categoria</label><select id="m-cat"></select></div>
+    <div class="fg"><label>Conta / cartão (opcional)</label><select id="m-acct"></select></div>
+    <div class="fg"><label>Situação</label><select id="m-status"><option value="paid">✅ Já recebido / pago</option><option value="pending">⏳ Previsto (a receber / a pagar)</option></select></div>
+    <div class="fg"><label>Data (ou data prevista)</label><input id="m-date" type="date"></div>
     <div class="mbtns">
       <button class="mb-c" onclick="closeMod('tx-modal')">Cancelar</button>
       <button class="mb-s" onclick="saveTx()">Salvar</button>
@@ -456,10 +666,13 @@ const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','A
 const DAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const MN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const CAT_C = {
-  '💼 Trabalho':'#6c63ff','🏠 Moradia':'#ff6584','🍔 Alimentação':'#f5a623',
-  '🚗 Transporte':'#43e97b','🏥 Saúde':'#4ecdc4','🎉 Lazer':'#a29bfe',
-  '🎓 Educação':'#fd79a8','👗 Vestuário':'#fdcb6e','📦 Outros':'#636e72'
+  '🔁 Contratos fixos':'#6c63ff','📸 Fotografia':'#a29bfe','👨‍👩‍👦 Família e cotas':'#74b9ff',
+  '💳 Cartão e dívidas':'#ff6584','🏍️ Parcelas':'#e17055','🧾 Fixos e assinaturas':'#fdcb6e',
+  '🏠 Casa':'#fab1a0','🚗 Transporte':'#43e97b','🍔 Alimentação':'#f5a623','🛒 Mercado':'#55efc4',
+  '🎉 Lazer e presentes':'#fd79a8','🙏 Igreja e doações':'#81ecec','👨‍👩‍👦 Família e terceiros':'#0984e3',
+  '💼 Trabalho e equipe':'#b2bec3','👕 Pessoal e saúde':'#4ecdc4','📦 Outros':'#636e72'
 };
+const ACCTS = ['Nubank','Inter','Mercado Pago','Will','Stone','Dinheiro/Pix','Cartão da mãe','Cartão do pai','Cartão do irmão','Cartão Wellyson'];
 
 // Load data from localStorage or start empty
 function loadData() {
@@ -472,6 +685,8 @@ function loadData() {
 }
 
 let { events, txData } = loadData();
+txData.forEach(t=>{ if(!t.id) t.id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); });
+events.forEach(e=>{ if(!e.id) e.id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); });
 let reminders = [];
 
 function buildHistD(){
@@ -480,7 +695,7 @@ function buildHistD(){
     let d=new Date();d.setMonth(d.getMonth()-i);
     let key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
     let lbl=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][d.getMonth()];
-    let mt=txData.filter(t=>t.date.startsWith(key));
+    let mt=txData.filter(t=>isPaid(t)&&t.date.startsWith(key));
     result.push({m:lbl,rec:mt.filter(t=>t.type==="in").reduce((s,t)=>s+t.val,0),desp:mt.filter(t=>t.type==="out").reduce((s,t)=>s+t.val,0)});
   }
   return result;
@@ -492,9 +707,11 @@ function saveData() {
 }
 
 // ===== UTILS =====
-function td(off=0){let d=new Date();d.setDate(d.getDate()+off);return d.toISOString().split('T')[0];}
+function td(off=0){let d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function fmt(v){return'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function getTx(){return txData.filter(t=>t.date.startsWith(curY+'-'+String(curM+1).padStart(2,'0')));}
+function isPaid(t){return t.status!=='pending';}
+function getTx(){return txData.filter(t=>isPaid(t)&&t.date.startsWith(curY+'-'+String(curM+1).padStart(2,'0')));}
+function getPending(){return txData.filter(t=>!isPaid(t)).sort((a,b)=>a.date.localeCompare(b.date));}
 function nwdOff(n){let d=new Date(),day=d.getDay(),diff=n-day;if(diff<=0)diff+=7;return diff;}
 
 // ===== CLOCK =====
@@ -502,7 +719,7 @@ function tick(){
   let d=new Date();
   document.getElementById('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   let h=d.getHours();
-  document.getElementById('greeting').textContent=(h<12?'Bom dia! 🌅':h<18?'Boa tarde! ☀️':'Boa noite! 🌙')+' Veja seu resumo';
+  document.getElementById('greeting').textContent=(h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!');
   checkReminders();
 }
 tick(); setInterval(tick,1000);
@@ -539,7 +756,15 @@ function initGoogleAuth(){
     client_id: GCAL_CLIENT_ID,
     scope: GCAL_SCOPES,
     callback: (resp) => {
+      if(window._gcalSilent){ let f=window._gcalSilent; window._gcalSilent=null;
+        if(resp.error){ f(false); return; }
+        gcalToken=resp.access_token; gcalExp=Date.now()+3300*1000;
+        localStorage.setItem('aria_gcal_token',gcalToken); localStorage.setItem('aria_gcal_exp',String(gcalExp));
+        gcalOn=true; localStorage.setItem('aria_gcal_linked','1');
+        let c=document.getElementById('gcal-chip'); c.textContent='📅 Google ✓'; c.classList.add('on');
+        f(true); return; }
       if(resp.error){ addMsg('ai','❌ Erro ao conectar: '+resp.error); return; }
+      localStorage.setItem('aria_gcal_linked','1');
       gcalToken = resp.access_token;
       localStorage.setItem('aria_gcal_token', gcalToken);
       gcalExp = Date.now() + 3300*1000;
@@ -554,6 +779,58 @@ function initGoogleAuth(){
   if(gcalToken && Date.now() < gcalExp){ gcalOn=true; document.getElementById('gcal-chip').textContent='📅 Google ✓'; document.getElementById('gcal-chip').classList.add('on'); }
 }
 
+// Renova o token em silêncio (sem pedir login de novo, se a sessão do Google estiver ativa)
+function ensureGcalToken(){
+  return new Promise(res=>{
+    if(gcalToken && Date.now()<gcalExp){ res(true); return; }
+    if(!tokenClient){ res(false); return; }
+    let done=false;
+    window._gcalSilent=(ok)=>{ if(!done){done=true; res(ok);} };
+    setTimeout(()=>window._gcalSilent&&window._gcalSilent(false),15000);
+    try{ tokenClient.requestAccessToken({prompt:''}); }catch(e){ res(false); }
+  });
+}
+
+async function deleteGcalEvent(gid){
+  if(!gid) return true;
+  if(!gcalToken||Date.now()>gcalExp){ if(localStorage.getItem('aria_gcal_linked')) await ensureGcalToken(); }
+  if(!gcalToken) return false;
+  try{
+    let r=await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events/'+encodeURIComponent(gid),{method:'DELETE',headers:{'Authorization':'Bearer '+gcalToken}});
+    return r.status===204||r.status===410||r.status===404;
+  }catch(e){return false;}
+}
+async function deleteEvent(id){
+  let ev=events.find(e=>e.id===id); if(!ev) return;
+  if(!confirm('Excluir "'+ev.name+'"'+(ev.gcalId?' (também do Google Agenda)':'')+'?')) return;
+  let ok=await deleteGcalEvent(ev.gcalId);
+  events=events.filter(e=>e.id!==id);
+  saveData(); renderAgenda(); renderDash();
+  addMsg('ai','🗑️ <strong>'+ev.name+'</strong> excluído.'+(ev.gcalId?(ok?' Também removido do Google Agenda.':' ⚠️ Não consegui remover do Google Agenda — apague lá manualmente.'):''));
+}
+function exportBackup(){
+  let blob=new Blob([JSON.stringify({events,txData,exported:new Date().toISOString()},null,2)],{type:'application/json'});
+  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='aria-backup-'+td(0)+'.json'; a.click();
+}
+function importBackup(inp){
+  let f=inp.files[0]; if(!f) return;
+  let r=new FileReader();
+  r.onload=()=>{ try{
+    let d=JSON.parse(r.result);
+    if(!Array.isArray(d.events)||!Array.isArray(d.txData)) throw 0;
+    if(d.merge){
+      let have=new Set(txData.map(t=>t.id)); let add=d.txData.filter(t=>!have.has(t.id));
+      if(!confirm('Adicionar '+add.length+' lançamentos do histórico? (seus eventos e lançamentos atuais serão mantidos)')) return;
+      txData=txData.concat(add); saveData(); renderAgenda(); renderDash(); renderFin(); addMsg('ai','✅ Histórico importado: '+add.length+' lançamentos adicionados.'); return;
+    }
+    if(!confirm('Substituir os dados atuais pelo backup ('+d.events.length+' eventos, '+d.txData.length+' lançamentos)?')) return;
+    events=d.events; txData=d.txData;
+    events.forEach(e=>{ if(!e.id) e.id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); });
+    saveData(); renderAgenda(); renderDash(); renderFin(); addMsg('ai','✅ Backup restaurado.');
+  }catch(e){ alert('Arquivo de backup inválido.'); } };
+  r.readAsText(f); inp.value='';
+}
+
 function connectGcal(){
   if(!tokenClient){ alert('Aguarde 2 segundos e tente novamente.'); return; }
   if(gcalOn){ addMsg('ai','✅ Google Agenda já está conectado!'); return; }
@@ -562,7 +839,10 @@ function connectGcal(){
 
 async function createGcalEvent(ev){
   gcalLastError='';
-  if(!gcalOn||!gcalToken||Date.now()>gcalExp){ gcalDisconnectUI(); gcalLastError='Sessão do Google expirada. Clique em "📅 Google Agenda" para reconectar.'; return false; }
+  if(!gcalToken||Date.now()>gcalExp){
+    if(localStorage.getItem('aria_gcal_linked')) await ensureGcalToken();
+    if(!gcalToken||Date.now()>gcalExp){ gcalDisconnectUI(); gcalLastError='Não consegui renovar o acesso ao Google. Clique em "📅 Google Agenda" para reconectar.'; return false; }
+  }
   try{
     let start=ev.time?ev.date+'T'+ev.time+':00':ev.date;
     let h=parseInt(ev.time||'09:00'),m=parseInt((ev.time||'09:00').split(':')[1]);
@@ -572,7 +852,7 @@ async function createGcalEvent(ev){
     let body={summary:ev.name,location:ev.location||'',start:ev.time?{dateTime:start,timeZone:'America/Sao_Paulo'}:{date:ev.date},end:ev.time?{dateTime:end,timeZone:'America/Sao_Paulo'}:{date:ev.date},reminders:ev.reminderMinutes?{useDefault:false,overrides:[{method:'popup',minutes:ev.reminderMinutes}]}:{useDefault:true}};
     let res=await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events',{method:'POST',headers:{'Authorization':'Bearer '+gcalToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
     let data=await res.json();
-    if(data.id) return true;
+    if(data.id){ ev.gcalId=data.id; saveData(); return true; }
     if(data.error&&data.error.code===401){ gcalDisconnectUI(); gcalLastError='Sessão do Google expirada. Clique em "📅 Google Agenda" para reconectar e tente de novo.'; }
     else gcalLastError=(data.error&&data.error.message)||'Erro desconhecido do Google.';
     return false;
@@ -630,10 +910,11 @@ function renderDash(){
         <div class="ev-dot" style="background:${catC[e.cat]||'#6c63ff'}"></div>
         <div class="ev-time">${e.time}</div>
         <div><div class="ev-name">${e.emoji||''} ${e.name}</div><div class="ev-loc">${e.loc||''}</div></div>
+        <button class="ev-del" title="Excluir" onclick="deleteEvent('${e.id}')">🗑️</button>
       </div>`).join('')
     :`<div style="font-size:12px;color:var(--muted);font-family:var(--mono);padding:12px 0;text-align:center">Nenhum compromisso hoje</div>`;
 
-  document.getElementById('dash-txs').innerHTML=[...txData].reverse().slice(0,4).map(t=>`
+  document.getElementById('dash-txs').innerHTML=txData.filter(isPaid).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(t=>`
     <div class="tx-mini">
       <div class="tx-mini-ico" style="background:${t.type==='in'?'rgba(67,233,123,.1)':'rgba(255,101,132,.1)'}">${t.type==='in'?'📈':'📉'}</div>
       <div class="tx-mini-name">${t.name}</div>
@@ -678,7 +959,8 @@ function renderAgenda(){
           <div class="ev-time">${e.time}</div>
           <div><div class="ev-name">${e.emoji||''} ${e.name}</div>
           <div class="ev-loc">${e.loc||''}</div>
-          <div class="gcal-tag ${gcalOn?'r':'l'}">${gcalOn?'● Google Agenda':'● Local'}</div></div>
+          <div class="gcal-tag ${e.gcalId?'r':'l'}">${e.gcalId?'● Google Agenda':'● Local'}</div></div>
+          <button class="ev-del" title="Excluir" onclick="deleteEvent('${e.id}')">🗑️</button>
         </div>`).join(''):`<div class="no-ev">— livre —</div>`}
     </div>`;
   }
@@ -692,6 +974,7 @@ function chM(d){
 }
 
 function renderFin(){
+  renderPending();
   let tx=getTx();
   let rec=tx.filter(t=>t.type==='in').reduce((s,t)=>s+t.val,0);
   let desp=tx.filter(t=>t.type==='out').reduce((s,t)=>s+t.val,0);
@@ -732,7 +1015,7 @@ function renderFin(){
       ctx.beginPath();ctx.moveTo(40,40);ctx.arc(40,40,36,start,start+slice);ctx.closePath();
       ctx.fillStyle=CAT_C[cat]||'#888';ctx.fill();start+=slice;
     });
-    ctx.beginPath();ctx.arc(40,40,20,0,2*Math.PI);ctx.fillStyle='#17171f';ctx.fill();
+    ctx.beginPath();ctx.arc(40,40,20,0,2*Math.PI);ctx.fillStyle='#FFFFFF';ctx.fill();
   }
   document.getElementById('f-dleg').innerHTML=entries.slice(0,5).map(([cat,val])=>`
     <div class="dleg-row">
@@ -743,7 +1026,7 @@ function renderFin(){
 
   let ins=[];
   let alim=cats['🍔 Alimentação']||0;
-  let moradia=cats['🏠 Moradia']||0;
+  let moradia=cats['🏠 Casa']||0;
   if(poup>=20)ins.push({t:'g',i:'🎉',txt:`<strong>Poupança excelente (${poup}%)!</strong> Acima da meta de 20%.`,a:'Como investir o que estou poupando?'});
   else ins.push({t:'w',i:'📉',txt:`<strong>Poupança em ${poup}%</strong> (meta: 20%). Reduza ${fmt(Math.max(0,desp-(rec*0.8)))} para atingir a meta.`,a:'Me ajude a atingir 20% de poupança'});
   if(rec>0&&alim/rec>0.15)ins.push({t:'w',i:'🍔',txt:`<strong>Alimentação em ${Math.round(alim/rec*100)}%</strong> da renda (ideal: 15%).`,a:'Dicas para reduzir gastos com alimentação'});
@@ -756,31 +1039,100 @@ function renderFin(){
       <div>${x.txt}<span class="ins-action">→ ${x.a}</span></div>
     </div>`).join('');
 
-  document.getElementById('f-rows').innerHTML=[...tx].reverse().map(t=>`
+  document.getElementById('f-rows').innerHTML=[...tx].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`
     <div class="tx-row">
       <div class="tx-nc">
         <div class="tx-ic" style="background:${t.type==='in'?'rgba(67,233,123,.1)':'rgba(255,101,132,.1)'}">${t.type==='in'?'📈':'📉'}</div>
-        <div><div class="tx-n">${t.name}</div><div class="tx-c">${t.cat}</div></div>
+        <div><div class="tx-n">${t.name}</div><div class="tx-c">${t.cat}${t.acct?' · '+t.acct:''}</div></div>
       </div>
       <div style="font-size:11px;color:var(--muted);font-family:var(--mono)">${t.cat.split(' ')[0]}</div>
       <div class="tx-v ${t.type==='in'?'tx-in':'tx-out'}">${t.type==='in'?'+':'-'}${fmt(t.val)}</div>
-      <div style="font-size:11px;color:var(--muted);font-family:var(--mono)">${t.date.split('-').reverse().join('/')}</div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono)">${t.date.split('-').reverse().join('/')} <button class="ev-del" title="Excluir" onclick="deleteTx('${t.id}')">🗑️</button></div>
     </div>`).join('');
 }
 
-function openTxModal(){document.getElementById('tx-modal').classList.add('open');}
+function renderPending(){
+  let pend=getPending();
+  let card=document.getElementById('f-pend-card');
+  card.style.display=pend.length?'block':'none';
+  if(!pend.length) return;
+  let aRec=pend.filter(t=>t.type==='in').reduce((s,t)=>s+t.val,0);
+  let aPag=pend.filter(t=>t.type==='out').reduce((s,t)=>s+t.val,0);
+  document.getElementById('f-pend-sum').textContent=(aRec?'a receber '+fmt(aRec):'')+(aRec&&aPag?' · ':'')+(aPag?'a pagar '+fmt(aPag):'');
+  let hoje=td(0);
+  document.getElementById('f-pend').innerHTML=pend.map(t=>{
+    let late=t.date<hoje;
+    return `<div class="tx-row" style="grid-template-columns:1.6fr 1fr 1fr auto">
+      <div class="tx-nc"><div class="tx-ic" style="background:${t.type==='in'?'rgba(67,233,123,.1)':'rgba(255,101,132,.1)'}">⏳</div>
+        <div><div class="tx-n">${t.name}</div><div class="tx-c">${t.cat}${t.acct?' · '+t.acct:''}</div></div></div>
+      <div class="tx-v ${t.type==='in'?'tx-in':'tx-out'}">${t.type==='in'?'+':'-'}${fmt(t.val)}</div>
+      <div style="font-size:11px;font-family:var(--mono);color:${late?'var(--red)':'var(--muted)'}">${t.date.split('-').reverse().join('/')}${late?' · atrasado':''}</div>
+      <div><button class="ecb ok" onclick="markPaid('${t.id}')">✓ ${t.type==='in'?'Recebi':'Paguei'}</button>
+      <button class="ev-del" title="Excluir" onclick="deleteTx('${t.id}')">🗑️</button></div>
+    </div>`;}).join('');
+}
+function markPaid(id){
+  let t=txData.find(x=>x.id===id); if(!t) return;
+  let ans=prompt((t.type==='in'?'Data em que recebeu':'Data em que pagou')+' "'+t.name+'" (DD/MM/AAAA). Deixe vazio para hoje:','');
+  if(ans===null) return;
+  let d=td(0);
+  ans=ans.trim();
+  if(ans){
+    let m=ans.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?$/);
+    if(!m){ alert('Data inválida. Use DD/MM/AAAA.'); return; }
+    let y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):String(new Date().getFullYear());
+    d=y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  }
+  t.status='paid'; t.date=d; saveData(); renderFin(); renderDash();
+  addMsg('ai','✅ <strong>'+t.name+'</strong> marcado como '+(t.type==='in'?'recebido':'pago')+' ('+fmt(t.val)+') em '+d.split('-').reverse().join('/')+'.');
+}
+
+function openTxModal(){
+  document.getElementById('m-cat').innerHTML=Object.keys(CAT_C).map(c=>'<option>'+c+'</option>').join('');
+  document.getElementById('m-acct').innerHTML='<option value="">—</option>'+ACCTS.map(a=>'<option>'+a+'</option>').join('');
+  document.getElementById('m-date').value=td(0);
+  document.getElementById('m-status').value='paid';
+  document.getElementById('tx-modal').classList.add('open');
+}
 function closeMod(id){document.getElementById(id).classList.remove('open');}
+function newId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function saveTx(){
   let n=document.getElementById('m-name').value.trim();
   let v=parseFloat(document.getElementById('m-val').value);
   if(!n||!v)return;
-  let d=new Date();
-  txData.push({name:n,val:v,type:document.getElementById('m-type').value,
-    cat:document.getElementById('m-cat').value,
-    date:curY+'-'+String(curM+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
+  txData.push({id:newId('t'),name:n,val:v,type:document.getElementById('m-type').value,
+    cat:document.getElementById('m-cat').value,acct:document.getElementById('m-acct').value,
+    date:document.getElementById('m-date').value||td(0),status:document.getElementById('m-status').value==='pending'?'pending':'paid'});
   saveData();
   closeMod('tx-modal');renderFin();renderDash();
   document.getElementById('m-name').value='';document.getElementById('m-val').value='';
+}
+function deleteTx(id){
+  let t=txData.find(x=>x.id===id); if(!t) return;
+  if(!confirm('Excluir "'+t.name+'" ('+fmt(t.val)+')?')) return;
+  txData=txData.filter(x=>x.id!==id); saveData(); renderFin(); renderDash();
+}
+let pendingTx=null;
+function addTxCard(items){
+  pendingTx=items;
+  let box=document.getElementById('chat-msgs');
+  let div=document.createElement('div');div.className='msg ai';
+  div.innerHTML=`<div class="msg-av">A</div><div><div class="bubble">Posso lançar assim?
+    <div class="ev-card">
+      ${items.map(i=>`<div class="ev-card-row">${i.pending?'⏳':(i.kind==='in'?'📈':'📉')} <span><strong>${i.name}</strong> — ${i.kind==='in'?'+':'-'}${fmt(i.val)}${i.pending?' <em>(previsto)</em>':''}<br><span style="color:var(--muted);font-size:11px">${i.cat}${i.acct?' · '+i.acct:''} · ${i.date.split('-').reverse().join('/')}</span></span></div>`).join('')}
+      <div class="ev-card-btns">
+        <button class="ecb ok" onclick="confirmTx()">✓ Lançar</button>
+        <button class="ecb cancel" onclick="pendingTx=null">Cancelar</button>
+      </div>
+    </div></div></div>`;
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+function confirmTx(){
+  if(!pendingTx) return;
+  pendingTx.forEach(i=>txData.push({id:newId('t'),name:i.name,val:i.val,type:i.kind==='in'?'in':'out',cat:i.cat,acct:i.acct||'',date:i.date,status:i.pending?'pending':'paid'}));
+  let n=pendingTx.length; pendingTx=null; saveData(); renderFin(); renderDash();
+  document.querySelectorAll('.ecb').forEach(b=>b.disabled=true);
+  addMsg('ai','✅ '+n+(n>1?' lançamentos salvos.':' lançamento salvo.'));
 }
 
 // ===== CHAT =====
@@ -821,6 +1173,7 @@ function addEvCard(ev){
 async function confirmEv(){
   if(!pendingEv)return;
   let ev=pendingEv;pendingEv=null;
+  ev.id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   events.push(ev);
   saveData();
   if(ev.reminderMinutes){
@@ -883,7 +1236,18 @@ reminderMinutes: 15=15min antes, 60=1h antes, 1440=1 dia antes. 0 se não pedir 
 
 3. Resumo do dia: combine agenda + finanças em um resumo integrado e útil.
 
-4. Seja conciso (máx 6 linhas), use quebras de linha para legibilidade.`;
+4. Seja conciso (máx 6 linhas), use quebras de linha para legibilidade.
+
+5. Para lançamento financeiro ("gastei", "paguei", "recebi", "caiu", "comprei"): responda APENAS com JSON (sem texto antes ou depois):
+{"type":"tx","items":[{"name":"descrição curta","val":número,"kind":"in ou out","cat":"UMA categoria da lista","acct":"conta/cartão da lista ou vazio","date":"YYYY-MM-DD","status":"paid ou pending"}]}
+Use status "pending" quando for algo FUTURO ou combinado ("vou receber", "a receber", "ele vai me pagar dia 10", "vence dia 15"); a date então é a data prevista. Para o que já aconteceu, use "paid".
+Vários gastos na mesma mensagem = vários itens. Se não disser a data, use hoje (${td(0)}). Se disser "ontem", use ${td(-1)}.
+Categorias válidas (use exatamente): ${Object.keys(CAT_C).join(' | ')}.
+Contas/cartões válidos: ${ACCTS.join(' | ')}. Compras no cartão de mãe/pai/irmão são gastos do usuário (não empréstimos), com acct "Cartão da mãe" etc. Se a conta não for dita, deixe acct vazio.
+Contexto do usuário: renda irregular (contratos fixos com paróquia/região + fotografia avulsa); compromissos fixos como parcela da moto e passagem; use o histórico abaixo para dar feedback realista.
+
+A RECEBER/A PAGAR (previstos): ${getPending().map(t=>(t.type==='in'?'receber ':'pagar ')+fmt(t.val)+' '+t.name+' em '+t.date).join(' ; ')||'nenhum'}
+HISTÓRICO MENSAL (receita | despesa | saldo): ${buildHistD().map(h=>h.m+': '+Math.round(h.rec)+' | '+Math.round(h.desp)+' | '+Math.round(h.rec-h.desp)).join(' ; ')}`;
 
   try{
     let res=await fetch('https://api.anthropic.com/v1/messages',{
@@ -896,6 +1260,13 @@ reminderMinutes: 15=15min antes, 60=1h antes, 1440=1 dia antes. 0 se não pedir 
     if(data.error){addMsg('ai','❌ Erro de API: '+data.error.message);return;}
     let reply=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
     if(!reply){ console.log('Resposta da API:',data); addMsg('ai','⚠️ A IA não devolveu texto (motivo: '+(data.stop_reason||'desconhecido')+'). Tente novamente.'); return; }
+    if(/"type"\s*:\s*"tx"/.test(reply)){
+      try{
+        let o=JSON.parse(reply.slice(reply.indexOf('{'),reply.lastIndexOf('}')+1));
+        let items=(o.items||[]).filter(i=>i&&i.name&&Number(i.val)>0).map(i=>({name:String(i.name),val:Number(i.val),kind:i.kind==='in'?'in':'out',cat:CAT_C[i.cat]?i.cat:'📦 Outros',acct:ACCTS.includes(i.acct)?i.acct:'',pending:i.status==='pending',date:/^\d{4}-\d{2}-\d{2}$/.test(i.date||'')?i.date:td(0)}));
+        if(items.length){ addTxCard(items); return; }
+      }catch(e){ console.log('JSON tx inválido',reply); }
+    }
     let jsonMatch=reply.match(/\{[\s\S]*?"type"\s*:\s*"event"[\s\S]*?\}/);
     if(jsonMatch){try{addEvCard(JSON.parse(jsonMatch[0]));return;}catch(e){}}
     let formatted=reply
